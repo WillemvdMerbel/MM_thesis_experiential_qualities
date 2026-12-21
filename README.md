@@ -70,7 +70,7 @@ MM_thesis_project/
     ├── tables/                    result tables, including:
     │   ├── excluded_quality_screen.csv   the 523 excluded answers and why (01b)
     │   ├── exclusion_candidates.csv      all answers flagged by the screening, with the decision (01b)
-    │   └── topic_labelling_k15.xlsx      the topics with the names I gave them (04)
+    │   └── topic_labelling_k15.xlsx      the topics with the names I gave them (from 04's output, topic names added by hand)
     ├── figures/                   the figures in the thesis
     └── models/final/              the fitted topic models (04)
 ```
