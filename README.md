@@ -7,3 +7,7 @@ In short, the code:
 - Finds the types of experiences people described, using the topic model
 - Checks whether the experiential qualities can be grouped (attempt at factor analysis)
 - Runs the regression models and robustness checks reported in the thesis.
+
+## Data
+
+The data come from a YouGov survey that was carried out for Spikes (wave 2410, German telecom customers, fieldwork 9–15 October 2024). I did not collect this data myself and it belongs to the data owner, so it is **not included** in this repository. The folder I shared contains the data and all outputs, already in the right place. See below for the folder structure of the folder shared via the hand in email!
