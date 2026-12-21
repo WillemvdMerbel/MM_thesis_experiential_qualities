@@ -29,3 +29,23 @@ install.packages(c("tidyverse", "readxl", "here", "quanteda", "stopwords", "udpi
 dir.create("models", showWarnings = FALSE)
 udpipe::udpipe_download_model(language = "german-gsd", model_dir = "models")
 ```
+
+## Running the scripts
+
+The scripts are in the `src/` folder and are numbered in the order you run them. Each script uses what the scripts before it saved, so start from the beginning. Prepared versions of the data are saved in `data/processed/`, and all results (tables, figures and topic models) in `outputs/`.
+
+| Script | What it does |
+|---|---|
+| `01_import_audit_text.R` | Loads the raw survey data and checks it (size, missing values, open answers) |
+| `01b_screen_text_quality.R` | Screens the open answers and removes the ones that don't answer the question (empty, "don't know", gibberish, etc.) |
+| `02_preprocess_text.R` | Makes the answers ready for topic model (basic word forms, removing common words) |
+| `03_topic_model_explore_k.R` | Tries topic models with different numbers of topics |
+| `03b_plot_searchK_diagnostics.R` | Makes the plots that were used to choose the number of topics |
+| `04_fit_chosen_models.R` | Fits the final topic model with 15 topics |
+| `05a_group_experiential_qualities.R` | Tries to group the experiential qualities with a factor analysis |
+| `05b_describe_qualities.R` | Makes numbers for how often each quality was picked, and the two outcomes |
+| `06_emotions_recommendation.R` | Runs the main regression models for both outcomes, and also the vif checks and figures |
+| `07_robustness_checks.R` | Runs the robustness checks (touchpoint, survey weights, without speeders, without respondents who named no provider) |
+| `08_method_numbers.R` | Collects the numbers mentioned in the method chapter all in one place |
+
+Scripts `03` takes quite long because of fitting the topic models (Everything is provided in the hand in folder if you don't want to wait script 04 loads the saved topic models from there). Steps that involve randomness use fixed seeds, so you get the same results every time you run them.
