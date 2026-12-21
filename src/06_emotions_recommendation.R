@@ -109,6 +109,14 @@ model_topics <- lm(recommend ~ ADVENTURE + PART + FREEDOM + COURAGE + STRENGTH +
                      brand + income_cat + age_cat + female,
                    data = analysis_data)
 
+# same model with topic shares for feeling in good hands, so the topic control is done for both outcomes
+model_topics_good_hands <- lm(Tel_07 ~ ADVENTURE + PART + FREEDOM + COURAGE + STRENGTH + SPECIAL +
+                                SAFETY + ORDER + FRIEND + CARE + SENSUAL + n_picks +
+                                topic_2 + topic_3 + topic_4 + topic_5 + topic_6 + topic_7 + topic_8 +
+                                topic_9 + topic_10 + topic_11 + topic_12 + topic_13 + topic_14 + topic_15 + no_topic +
+                                brand + income_cat + age_cat + female,
+                              data = analysis_data)
+
 # wald F-test with HC3: are all 11 quality coefficients 0 together (= all qualities the same)
 wald_tests <- tibble()
 for (model_name in c("recommend", "good hands")) {
@@ -141,23 +149,41 @@ results <- tibble(term = quality_cols) %>%
               select(term, estimate_topics = estimate, ci_low_topics = ci_low,
                      ci_high_topics = ci_high, p_value_topics = p_value),
             by = "term") %>%
-  mutate(change = estimate_topics - estimate) %>%   # negative = shrinks once topics are added
+  left_join(quality_effects(model_topics_good_hands) %>%
+              select(term, estimate_gh_topics = estimate, ci_low_gh_topics = ci_low,
+                     ci_high_gh_topics = ci_high, p_value_gh_topics = p_value),
+            by = "term") %>%
+  mutate(change    = estimate_topics - estimate,         # negative = shrinks once topics are added
+         change_gh = estimate_gh_topics - estimate_gh) %>%
   arrange(desc(estimate))
 
 # topic coefficients of the topics model (appendix)
 test_topics <- robust_test(model_topics)
 ci_topics <- confint(test_topics)
 topic_rows <- str_detect(rownames(test_topics), "^topic_|^no_topic$")
-topic_effects <- tibble(term     = rownames(test_topics)[topic_rows],
+topic_effects <- tibble(outcome  = "recommend",
+                        term     = rownames(test_topics)[topic_rows],
                         estimate = test_topics[topic_rows, "Estimate"],
                         ci_low   = ci_topics[topic_rows, 1],
                         ci_high  = ci_topics[topic_rows, 2],
                         p_value  = test_topics[topic_rows, "Pr(>|t|)"])
 
+# same for the good hands topics model, added under the recommendation rows
+test_topics_gh <- robust_test(model_topics_good_hands)
+ci_topics_gh <- confint(test_topics_gh)
+topic_effects <- bind_rows(topic_effects,
+                           tibble(outcome  = "Tel_07",
+                                  term     = rownames(test_topics_gh)[topic_rows],
+                                  estimate = test_topics_gh[topic_rows, "Estimate"],
+                                  ci_low   = ci_topics_gh[topic_rows, 1],
+                                  ci_high  = ci_topics_gh[topic_rows, 2],
+                                  p_value  = test_topics_gh[topic_rows, "Pr(>|t|)"]))
+
 # R squared and n per model
-fit_models <- list("approach 2 (main)"         = model_main,
-                   "approach 2, good hands"    = model_good_hands,
-                   "approach 2 + topics"       = model_topics)
+fit_models <- list("main, recommendation"          = model_main,
+                   "main, good hands"              = model_good_hands,
+                   "main + topics, recommendation" = model_topics,
+                   "main + topics, good hands"     = model_topics_good_hands)
 model_fit <- tibble()
 for (i in 1:length(fit_models)) {
   model_fit <- bind_rows(model_fit, tibble(
