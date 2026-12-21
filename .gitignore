@@ -1,0 +1,17 @@
+# Data: belongs to the data owner (YouGov/Spikes), never public
+data/
+
+# Created by the scripts (contain respondent text or are data-derived)
+outputs/
+
+# German udpipe model, downloaded separately (see README)
+models/
+
+# RStudio and R session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Temporary Office lock files
+~$*
