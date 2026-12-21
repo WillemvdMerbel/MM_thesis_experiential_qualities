@@ -14,7 +14,7 @@ The data come from a YouGov survey that was carried out for Spikes (wave 2410, G
 
 ## Before running the code
 
-1. Open `MM_thesis_project.Rproj` in RStudio. All file paths in the scripts work from the project folder using here(), so you don't need to change any paths.
+1. Open `MM_thesis_project.Rproj` in RStudio. All file paths in the scripts work from the project folder using `here::here()`, so you don't need to change any paths.
 
 2. Install the R packages that the scripts use (only needed to do once):
 
@@ -48,4 +48,31 @@ The scripts are in the `src/` folder and are numbered in the order you run them.
 | `07_robustness_checks.R` | Runs the robustness checks (touchpoint, survey weights, without speeders, without respondents who named no provider) |
 | `08_method_numbers.R` | Collects the numbers mentioned in the method chapter all in one place |
 
-Scripts `03` takes quite long because of fitting the topic models (Everything is provided in the hand in folder if you don't want to wait script 04 loads the saved topic models from there). Steps that involve randomness use fixed seeds, so you get the same results every time you run them.
+Script `03` takes quite long because of fitting the topic models (Everything is provided in the hand in folder if you don't want to wait script 04 loads the saved topic models from there). Steps that involve randomness use fixed seeds, so you get the same results every time you run them.
+
+## Folder structure
+
+This is how the folder I shared via the final thesis hand in email is set up. This Github repository only contains the `src/` folder, the `.Rproj` file and this README with the data and outputs only being in the shared folder.
+
+```
+MM_thesis_project/
+├── MM_thesis_project.Rproj        open this in RStudio
+├── README.md                      this file
+├── src/                           the 11 scripts
+├── data/
+│   ├── raw/
+│   │   └── 2410_GER_Telco.xlsx    the original survey data
+│   └── processed/                 prepared data, made by the scripts
+│       ├── qual1_tokens.rds       cleaned open answers (02)
+│       ├── qual1_dfm.rds          word counts per answer, input for the topic model (02)
+│       └── analysis_data.rds      the dataset used for all regressions (06)
+└── outputs/                       all results, made by the scripts
+    ├── tables/                    result tables, including:
+    │   ├── excluded_quality_screen.csv   the 523 excluded answers and why (01b)
+    │   ├── exclusion_candidates.csv      all answers flagged by the screening, with the decision (01b)
+    │   └── topic_labelling_k15.xlsx      the topics with the names I gave them (04)
+    ├── figures/                   the figures in the thesis
+    └── models/final/              the fitted topic models (04)
+```
+
+The decisions I made by hand during the screening (which answers were gibberish, not German or written by AI) were added in `01b_screen_text_quality.R` as lists of respondent numbers, this way rerunning the script didn't lose the decision record in the actual file: `outputs/tables/exclusion_candidates.csv`.
