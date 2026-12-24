@@ -115,6 +115,7 @@ method_numbers <- tribble(
   "3.4",   "Terms before trimming",                                nfeat(qual1_dfm_full),
   "3.4",   "Terms in final DFM",                                   nfeat(qual1_dfm),
   "3.7",   "Regression: % recommendation 9 or 10",                 round(100 * mean(analysis_data$recommend >= 9), 1),
+  "3.7",   "Regression: % feeling in good hands 9 or 10",          round(100 * mean(analysis_data$Tel_07 >= 9), 1),
   "3.7",   "Regression: % recommendation 10",                      round(100 * mean(analysis_data$recommend == 10), 1),
   "3.7",   "Regression: mean recommendation",                      round(mean(analysis_data$recommend), 2),
   "3.7",   "Regression: mean feeling in good hands (Tel_07)",      round(mean(analysis_data$Tel_07), 2),
